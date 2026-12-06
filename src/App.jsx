@@ -60,7 +60,6 @@ export default function App() {
       <ConsentBanner enabled={age.status === 'ok'} onOpenPrivacy={() => setPrivacy(true)} />
       <AgeGate status={age.status} onConfirm={age.confirm} onDeny={age.deny} />
       <Cursor />
-      <div className="grain" aria-hidden="true" />
     </CartProvider>
   )
 }
