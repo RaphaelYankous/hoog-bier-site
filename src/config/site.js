@@ -2,7 +2,7 @@
 export const SITE = {
   name: 'Hoog Bier',
   legalName: 'Cervejaria Hoog Bier Ltda.',
-  url: (import.meta.env.VITE_SITE_URL || 'https://www.hoogbier.com.br').replace(/\/$/, ''),
+  url: (import.meta.env.VITE_SITE_URL || 'https://hoog-bier-site.vercel.app').replace(/\/$/, ''),
   foundedYear: 2018,
   whatsapp: '553125641240',
   phoneDisplay: '(31) 2564-1240',

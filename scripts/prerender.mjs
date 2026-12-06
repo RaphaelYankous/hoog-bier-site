@@ -9,7 +9,7 @@ const root = process.cwd()
 const dist = path.join(root, 'dist')
 const ssrDir = path.join(root, 'dist-ssr')
 const env = loadEnv('production', root, 'VITE_')
-const siteUrl = (env.VITE_SITE_URL || 'https://www.hoogbier.com.br').replace(/\/$/, '')
+const siteUrl = (env.VITE_SITE_URL || 'https://hoog-bier-site.vercel.app').replace(/\/$/, '')
 
 const { render, jsonLd } = await import(pathToFileURL(path.join(ssrDir, 'entry-server.js')).href)
 
