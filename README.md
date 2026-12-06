@@ -1,41 +1,70 @@
-# Hoog Bier — site oficial
+<div align="center">
 
-Site da Cervejaria Hoog Bier (Contagem-MG): catálogo, pedido por WhatsApp, calculadora de chopp para eventos, agenda e pontos de venda.
-Stack: **React 19 + Vite 7 + Tailwind 3**, pré-renderizado no build (SEO).
+# Hoog Bier · Site oficial
 
-## Comandos
+Site da cervejaria artesanal Hoog Bier, de Contagem (MG), com catálogo, pedidos pelo WhatsApp e chopp para eventos.
 
-| Comando | O que faz |
-| --- | --- |
-| `npm run dev` | Servidor de desenvolvimento |
-| `npm run build` | Build + pré-renderização (HTML estático) + `sitemap.xml` e `robots.txt` |
-| `npm run preview` | Serve o build em `localhost:4173` |
-| `npm run lint` | ESLint |
-| `npm run images` | Regenera `public/images` a partir de `design/source` |
+**[Ver o site no ar](https://hoog-bier-site.vercel.app)**
 
-## Configuração (`.env`)
+![React](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-7-646CFF?logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?logo=tailwindcss&logoColor=white)
+![GSAP](https://img.shields.io/badge/GSAP-3-0AE448?logo=greensock&logoColor=white)
+![Vercel](https://img.shields.io/badge/Deploy-Vercel-000000?logo=vercel&logoColor=white)
 
-- `VITE_SITE_URL` — **domínio real** (canonical, Open Graph, sitemap, JSON-LD).
-- `VITE_GA_ID` — opcional, Google Analytics 4 (só carrega após aceite do visitante).
-- `VITE_BEHOLD_URL` — opcional, feed do Instagram via Behold.so.
+</div>
 
-## Onde editar o conteúdo
+<br>
 
-- `src/config/site.js` — telefone/WhatsApp, endereço, horários, redes sociais, links das planilhas, letreiro "Hoje nas torneiras".
-- `src/data/beers.js` — cervejas (dados conferidos com os rótulos), formatos e categorias.
-- `src/data/faqs.js` — perguntas frequentes (também geram o schema `FAQPage`).
-- **Planilhas Google** — Agenda (`titulo, dia, horario, descricao, categoria, destaque`) e Parceiros (`nome, endereco`) atualizam o site sem novo deploy.
+<img src="docs/inicio-desktop.png" alt="Página inicial do site no computador">
 
-## Estrutura
+## Sobre
 
+Site feito para um cliente real, a Hoog Bier, cervejaria artesanal de chopp puro malte. O objetivo é mostrar as cervejas com um visual escuro e dourado, à altura do produto, e levar o visitante a fazer o pedido ou contratar o chopp para o evento pelo WhatsApp.
+
+## O que o site tem
+
+- Catálogo com os sete estilos da casa, com ficha de cada cerveja (teor alcoólico, IBU, temperatura de serviço)
+- Montagem do pedido em um carrinho, que é enviado pronto para o WhatsApp
+- Quiz de 3 perguntas que indica a cerveja ideal
+- Calculadora de chopp que diz quantos litros e barris pedir para a festa
+- Agenda de eventos e pontos de venda vindos de planilhas do Google, que o cliente atualiza sem precisar mexer no site
+- Seções sobre o processo artesanal, harmonização, a fábrica, perguntas frequentes e o Clube Hoog VIP
+- Verificação de idade na entrada e aviso de cookies
+- Animações ao rolar a página com GSAP e rolagem suave com Lenis, desligadas para quem pede menos movimento no sistema
+- Layout responsivo, pensado primeiro para o celular
+- Página pré-renderizada no build, com título, descrição e dados estruturados para aparecer bem no Google
+
+## Capturas
+
+<table>
+  <tr>
+    <td align="center" width="68%"><img src="docs/catalogo.png" alt="Catálogo de cervejas"><br><sub>Catálogo de cervejas</sub></td>
+    <td align="center" width="32%"><img src="docs/inicio-celular.png" alt="Página inicial no celular"><br><sub>No celular</sub></td>
+  </tr>
+</table>
+
+## Tecnologias
+
+| Parte | Tecnologias |
+| :--- | :--- |
+| Interface | React 19, Tailwind CSS 3 |
+| Animações | GSAP 3, Lenis |
+| Build | Vite 7, com pré-renderização |
+| Conteúdo | Google Sheets |
+| Hospedagem | Vercel |
+
+## Como rodar
+
+Pré-requisito: Node.js 20 ou mais novo.
+
+```bash
+npm install
+npm run dev
 ```
-src/
-  config/      dados do negócio
-  data/        cervejas, FAQ, quiz
-  lib/         whatsapp, calculadora, horário de funcionamento, SEO (JSON-LD), analytics
-  hooks/       useSheet, useCart, useAgeGate, scroll-spy...
-  components/  navbar, footer, modais, drawer do pedido, age gate, consentimento
-  sections/    Hero, Catálogo, Eventos, Agenda, FAQ, Fábrica, Parceiros...
-scripts/       otimização de imagens e pré-renderização
-design/source  imagens originais (fora do bundle)
-```
+
+O site abre em `http://localhost:5173`. Para gerar a versão de produção, use `npm run build`.
+
+## Autor
+
+Desenvolvido por **Raphael Yankous** · [Portfólio](https://www.yankousdevweb.com.br/) · [LinkedIn](https://www.linkedin.com/in/raphael-yankous-machado-clemente-7bb750191/)
